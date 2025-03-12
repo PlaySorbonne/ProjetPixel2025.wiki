@@ -2,6 +2,7 @@
 ## Player Controls
 ### Mouse
 - Mouse3dInteraction: must always be unique and present in level. Can return when a player clicks on a 3D object in the world.
+- PlayerCamera: [...]
 
 ## Player gameplay objects:
 ### Spaceship elements:
