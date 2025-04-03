@@ -2,6 +2,9 @@
 
 ## RunData
 ### Variables
+- current_combo : int
+- max_combo : int
+- killed_enemies : Dictionary[String, int]
 
 ### Methods
 
