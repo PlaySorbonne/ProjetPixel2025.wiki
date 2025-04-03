@@ -15,7 +15,7 @@
 
 ### Methods
 - set_element(element)
-- split(nb_split, shape)
+- split(nb_split, shape, destroy_projectile := true)
 - spawn(
 
 ## Enemy
