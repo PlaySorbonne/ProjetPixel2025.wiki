@@ -30,3 +30,20 @@
 - projectile.pierce : bool -> si le projectile s'arrête au premier obstacle/ennemi (pierce = false) ou non (pierce = true)
 - projectile.critical_hit_chance : float -> probabilité que le projectile cause un coup critique (entre 0.0 et 1.0)
 - projectile.critical_hit_intensity : float -> multiplicateur de coup critique
+
+# Signals
+### Tower
+Signaux liés à la tour à laquelle on ajoute la carte
+- tower_fired -> appelé quand la tour tir un projectile
+- tower_switched_mode -> appelé quand la tour change de mode
+
+### Projectile
+Signaux liés aux projectiles tirés par la tour
+- projectile_hit -> appelé quand le projectile touche un ennemi ou un obstacle
+- projectile_destroyed -> appelé au moment où le projectile disparaît (ayant touché un ennemi, un obstacle, ou arrivant à la fin de sa distance/temps limite)
+
+### Enemy
+Signaux liés aux ennemis touchés par un projectile de la tour
+- enemy_hit
+- enemy_killed
+- enemy_attacked
