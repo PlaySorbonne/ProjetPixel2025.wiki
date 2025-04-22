@@ -17,16 +17,16 @@
 ////- killed_enemies : Dictionary[String, int] -> 
 
 ## Tower
-- fire_rate : float = vitesse de tir d'une tour. Une tour tire 1.0/fire_rate projectiles par seconde
-- number_of_projectiles : int = nombre de projectiles lancés à chaque fois que la tour tire
-- projectile_template : Projectile = détails du projectile tirés (cf Projectile)
-- shoot_bonus() -> void = tire à nouveau (n'impacte pas le temps avant le prochain tir), scale avec number_of_projectiles
+- tower.fire_rate : float = vitesse de tir d'une tour. Une tour tire 1.0/fire_rate projectiles par seconde
+- tower.number_of_projectiles : int = nombre de projectiles lancés à chaque fois que la tour tire
+- tower.projectile_template : Projectile = détails du projectile tirés (cf Projectile)
+- tower.shoot_bonus() -> void = tire à nouveau (n'impacte pas le temps avant le prochain tir), scale avec number_of_projectiles
 
 ## Projectile
-- type
-- damage : int -> quantité de dégâts infligés
-- speed : float -> vitesse du projectile (1.0 par défaut)
-- size : float -> taille du projectile (1.0 par défaut)
-- pierce : bool -> si le projectile s'arrête au premier obstacle/ennemi (pierce = false) ou non (pierce = true)
-- critical_hit_chance : float -> probabilité que le projectile cause un coup critique (entre 0.0 et 1.0)
-- critical_hit_intensity : float -> multiplicateur de coup critique
+- projectile.type
+- projectile.damage : int -> quantité de dégâts infligés
+- projectile.speed : float -> vitesse du projectile (1.0 par défaut)
+- projectile.size : float -> taille du projectile (1.0 par défaut)
+- projectile.pierce : bool -> si le projectile s'arrête au premier obstacle/ennemi (pierce = false) ou non (pierce = true)
+- projectile.critical_hit_chance : float -> probabilité que le projectile cause un coup critique (entre 0.0 et 1.0)
+- projectile.critical_hit_intensity : float -> multiplicateur de coup critique
