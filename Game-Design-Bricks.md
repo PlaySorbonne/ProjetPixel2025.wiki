@@ -29,7 +29,7 @@
 - projectile.damage : int >> quantité de dégâts infligés
 - projectile.speed : float >> vitesse du projectile (1.0 par défaut)
 - projectile.size : float >> taille du projectile (1.0 par défaut)
-- projectile.pierce : bool >> si le projectile s'arrête au premier obstacle/ennemi (pierce = false) ou non (pierce = true)
+- projectile.pierce : bool >> si le projectile s'arrête au premier obstacle/ennemi (pierce = false) ou ne s'arrête jamais (pierce = true)
 - projectile.critical_hit_chance : float >> probabilité que le projectile cause un coup critique (entre 0.0 et 1.0)
 - projectile.critical_hit_intensity : float >> multiplicateur de coup critique
 
