@@ -42,15 +42,19 @@ Pour les effets qui ont une variable total_time, une fois infligés, ces effets 
 Ex: si un ennemi a le statut "Burning" avec tick_time = 0.25, tick_damage = 10 et current_time = 3.4 sec, et qu'on lui inflige un staut Burning(tick_time = 0.15, tick_damage = 0.5, total_time = 6.0), alors l'ennemi aura le statut Burning(tick_time = 0.15, tick_damage = 0.5, current_time = 6.0).
 
 ### StatusBurning
+Inflige à l'ennemi tick_damage dégâts de Fire tous les tick_time pendant total_time.
 var burning = StatusBurning.new()
 - tick_time : float >> ex: burning.tick_time = 0.25
 - tick_damage : int >>  ex: burning.tick_damage = 5
 - total_time : float >>  ex: burning.total_time = 5.0
 
 ### StatusRooted
+Empêche l'ennemi de bouger pendant total_time.
 - total_time : float
 
 ### StatusLinked
+Se propage à tous les ennemis à une distance inférieure à radius de l'ennemi affecté. Quand un des ennemis affectés meurent, ils meurent tous.
+- radius : float
 
 ## Aura
 Certaines fonctions sont communes à toutes les auras. Des auras particulières ont ensuite des variables et fonctions uniques.
