@@ -1,6 +1,6 @@
 # Variables and Methods
 ## Général
-- set(variable : String, value : Variant) -> void >> fonction générale permettant de changer la valeur d'une variable. Existe sur tous les objets (ex: _tower.set("number_of_projectiles", tower.number_of_projectiles+1)_ augmente le nombre de projectiles tirés par la tour)
+- spawn_burning_aura(position : Vector3) -> BurningAura >> crée une aura à la position donnée.
 
 ## RunData
 ### Probabilités
@@ -52,6 +52,11 @@ var burning = StatusBurning.new()
 
 ### StatusLinked
 
+## Aura
+- position : Vector3
+- radius : float
+
+### BurningAura
 
 # Signals
 ### Tower
