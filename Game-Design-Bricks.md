@@ -53,10 +53,19 @@ var burning = StatusBurning.new()
 ### StatusLinked
 
 ## Aura
+Certaines fonctions sont communes à toutes les auras. Des auras particulières ont ensuite des variables et fonctions uniques.
 - position : Vector3
 - radius : float
+- total_time : float
 
 ### BurningAura
+- status : StatusBurning >> status infligé (peut être remplacé par un status custom)
+Inflige le status Burning aux ennemis qui rentrent dans cette aura.
+
+### EnergyShockAura
+Inflige des dégâts réguliers de type Energy aux ennemis à l'intérieur.
+- tick_time : float
+- tick_damage : int
 
 # Signals
 ### Tower
