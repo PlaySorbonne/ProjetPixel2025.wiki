@@ -12,7 +12,7 @@ objet_appelant_la_fonction.nom_fonction(arg1 : type_arg1, arg2 : type_arg2, ...)
 
 Ex: 
 - tower.shoot_bonus() >> on appelle la fonction shoot_bonus() de l'objet tower, qui n'a pas d'argument (et ne renvoie rien).
-- var aura = spawn_burning_aura(enemy.position) >> on appelle la fonction spawn_burning_aura (fonction générale qui n'a pas besoin d'être apelée depuis un objet), qui prend une position en argument (qu'on donne comme étant la position de enemy). La fonction renvoie un objet BruningAura, que l'on stocke dans une variable appelée aura. 
+- var aura = spawn_burning_aura(enemy.position) >> on appelle la fonction spawn_burning_aura (fonction générale qui n'a pas besoin d'être apelée depuis un objet), qui prend une position en argument (qu'on donne comme étant la position de enemy). La fonction renvoie un objet BurningAura, que l'on stocke dans une variable appelée aura. 
 
 # Variables and Methods
 ## Général
