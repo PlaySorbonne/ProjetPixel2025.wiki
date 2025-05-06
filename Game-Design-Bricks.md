@@ -1,6 +1,23 @@
+# Intro
+Explication de la syntaxe du code et de la doc:
+
+### Variable
+objet_ayant_la_variable.nom_de_la_variable : type_de_la_variable >> explication
+Ex: 
+- projectile.damage >> on regarde la variable damage (int) de l'objet projectile.
+- RunData.current_experience = 0 >> on met la valeur de la variable current_experience (int) de l'objet RunData à 0 (ie on reset l'exp du joueur (on ne reset pas le niveau)).
+
+### Fonction
+objet_appelant_la_fonction.nom_fonction(arg1 : type_arg1, arg2 : type_arg2, ...) -> type_renvoyé_par_la_fonction >> explication
+
+Ex: 
+- tower.shoot_bonus() >> on appelle la fonction shoot_bonus() de l'objet tower, qui n'a pas d'argument (et ne renvoie rien).
+- var aura = spawn_burning_aura(enemy.position) >> on appelle la fonction spawn_burning_aura (fonction générale qui n'a pas besoin d'être apelée depuis un objet), qui prend une position en argument (qu'on donne comme étant la position de enemy). La fonction renvoie un objet BruningAura, que l'on stocke dans une variable appelée aura. 
+
 # Variables and Methods
 ## Général
 - spawn_burning_aura(position : Vector3) -> BurningAura >> crée une aura à la position donnée.
+- spawn_shock_aura(position : Vector3) -> EnergyShockAura >> crée une aura à la position donnée.
 
 ## RunData
 ### Probabilités
