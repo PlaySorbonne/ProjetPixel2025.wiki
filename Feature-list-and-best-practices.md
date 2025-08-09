@@ -74,3 +74,4 @@ func parse(value: String) -> int:
 		return -1 # -1 means error here
 	return n
 ```
+- Some argument types can also have a `get_completions` function to get all possible values (see EnumArgumentType for an example)
