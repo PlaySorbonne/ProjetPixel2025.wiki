@@ -21,3 +21,57 @@
 
 # Strategic Layer
 nothing here yet
+
+# Debug tools
+
+## Console 
+
+- Commands are registered in a CommandRegistry, with `registry.register_command`, with a name, and a command object
+- You can either create a `Command` object directly, or an object extending Command, for more complex commands
+
+```gscript
+# simple command
+registry.register_command("ping", Command.new("ping", 
+	  [],
+	  func(): logger.print("pong"), 
+	  {"usage": "ping", "description": "Affiche \"pong\""}))
+
+# more complex command
+registry.register_command("give-tower", GiveTowerCommand.new(logger))
+```
+- A simple command object is created with a command name, a list of argument types, a callable which is the command execute function, and usage + description of command in a dictionary (these are displayed in the help command)
+- A more complex command object can be created like this :
+
+```gdscript
+extends Command
+class_name MyCustomCommand
+
+var logger: CommandsLogger
+
+func _init(logger: CommandsLogger) -> void:
+	super("custom-command", [PositiveIntArgumentType.new()])
+	self.logger = logger
+	self.infos = {
+		"usage": "custom-command <number>",
+		"description": "Command description"
+	}
+
+func execute(arguments: Array):
+       pass
+```
+
+- The logger object is used to print informations in the console, you can use logger.print("message") with an optional second parameter which is an enum value from the Logger class describing the message type, which change the color of the message in the console (info, warning, error). When using a logger in a custom command class, pass it as an argument to its constructor.
+- Commands are registered in the _ready function of the console class. You can use existing commands to get a template of what to do.
+- Argument types classes represent an argument and are used for parsing. An argument type class is very simple, it just has a parse function and extend the ArgumentType class.
+
+```gdscript
+extends ArgumentType
+class_name PositiveIntArgumentType
+	
+func parse(value: String) -> int:
+	var n = value.to_int()
+	if n < 1:
+		return -1 # -1 means error here
+	return n
+
+```
