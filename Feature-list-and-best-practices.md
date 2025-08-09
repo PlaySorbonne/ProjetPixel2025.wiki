@@ -29,7 +29,7 @@ nothing here yet
 - Commands are registered in a CommandRegistry, with `registry.register_command`, with a name, and a command object
 - You can either create a `Command` object directly, or an object extending Command, for more complex commands
 
-```gscript
+```gdscript
 # simple command
 registry.register_command("ping", Command.new("ping", 
 	  [],
