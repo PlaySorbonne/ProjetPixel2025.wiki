@@ -14,14 +14,13 @@ Ex:
 - tower.shoot_bonus() >> on appelle la fonction shoot_bonus() de l'objet tower, qui n'a pas d'argument (et ne renvoie rien).
 - var aura = spawn_burning_aura(enemy.position) >> on appelle la fonction spawn_burning_aura (fonction générale qui n'a pas besoin d'être apelée depuis un objet), qui prend une position en argument (qu'on donne comme étant la position de enemy). La fonction renvoie un objet BurningAura, que l'on stocke dans une variable appelée aura. 
 
-# Variables, fonctions, signaux
-## Fonctions directs des cartes
-### Misc
+# Variables et fonctions directes
+## Misc
 ```gdscript
 func get_component(object : Node, component : Resource) -> Node # check if node "object" has a child of class "component" 
 ```
 
-### Spawning objects
+## Spawning objects
 ```gdscript
 # references to spawnable objects
 const AURA_BURNING := preload("res://scenes/spaceship/towers/spawnable_objects/aura_burning.tscn")
@@ -34,13 +33,29 @@ func spawn_object(object : Node3D, location : Vector3) -> Node3D # spawns an obj
 func spawn_object_on_object(object : Node3D, parent_object : Node3D, offset := Vector3.ZERO) -> Node3D # spawns an object, attaches it to the desired parent and returns the created object
 ```
 
-# References to dynamic objects
+## References to dynamic objects
 ```gdscript
 var tower : TowerBase # tower the card was added to
 var projectile : ProjectileBase # projectile that trigger the card (can be null if card was not triggered by a projectile)
 var enemy : BaseEnemy # enemy that triggered the card (can be null if card was not triggered by an enemy)
 ```
 
+# Signals
+Définissent le moment où se déclenche l'effet de la carte.
+```gdscript
+signal tower_card_added(card: CardData) # called when a card is added to the tower
+signal tower_fired(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower shoots projectile at enemy
+signal tower_switched_mode # called when tower switches mode (to mining or to firing)
+signal tower_collected_xp(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower collects an exp orb
+signal tower_upgraded(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower gains a level (new card slot)
+signal enemy_hit(projectile : ProjectileBase, enemy : BaseEnemy) # called when a projectile shot by this tower hits an enemy
+signal enemy_killed(projectile : ProjectileBase, enemy : BaseEnemy) # called when this tower kills an enemy
+signal projectile_critical_hit(projectile : ProjectileBase, enemy : BaseEnemy) # called when a projectile shot by this tower triggers a critical hit on an enemy
+signal tower_can_switch_mode # called when the tower can switch mode again (after stuck delay)
+```
+
+
+# Variables et fonctions d'autres objets
 ## RunData
 ```gdscript
 # Randomness
@@ -63,6 +78,14 @@ RunData.current_level : int # niveau actuel du joueur
 ## Tower
 ### Variables
 ```gdscript
+var position : Vector3 # position of the projectile (relative to its parent, or the world if no parent)
+var rotation : Vector3 # rotation of the projectile (relative to its parent, or the world if no parent)
+var scale : Vector3 # size multiplier of the projectile (relative to its parent, or the world if no parent)
+
+var global_position : Vector3  # world position of the projectile 
+var global_rotation : Vector3  # world rotation of the projectile
+var global_scale : Vector3  # world size multiplier of the projectile
+
 var projectile_res : PackedScene = PROJECTILE_RES # type of projectile (bullet, laser, bomb, etc)
 var projectile_template : Projectile = Projectile.new() # stats of the projectile
 var number_of_projectiles := 1 # number of projectile shot when tower fires
@@ -73,19 +96,6 @@ var switch_mode_delay := 5.0 # delay after animation before tower can switch mod
 var damage_to_xp := 90 # damage done to exp orbs per shot when mining
 var orbs_fire_rate := 1.0 # shots per second when mining orbs
 var fire_range := 10.0: # range of the tower
-```
-
-### Signaux
-```gdscript
-signal tower_card_added(card: CardData) # called when a card is added to the tower
-signal tower_fired(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower shoots projectile at enemy
-signal tower_switched_mode # called when tower switches mode (to mining or to firing)
-signal tower_collected_xp(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower collects an exp orb
-signal tower_upgraded(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower gains a level (new card slot)
-signal enemy_hit(projectile : ProjectileBase, enemy : BaseEnemy) # called when a projectile shot by this tower hits an enemy
-signal enemy_killed(projectile : ProjectileBase, enemy : BaseEnemy) # called when this tower kills an enemy
-signal projectile_critical_hit(projectile : ProjectileBase, enemy : BaseEnemy) # called when a projectile shot by this tower triggers a critical hit on an enemy
-signal tower_can_switch_mode # called when the tower can switch mode again (after stuck delay)
 ```
 
 ### Fonctions
@@ -126,7 +136,7 @@ var critical_hit_chance := 0.01 # chance of a critical hit
 var critical_hit_intensity := 10.0 # critical hit damage multiplier
 ```
 
-### Enemy
+## Enemy
 ```gdscript
 var position : Vector3 # position of the projectile (relative to its parent, or the world if no parent)
 var rotation : Vector3 # rotation of the projectile (relative to its parent, or the world if no parent)
