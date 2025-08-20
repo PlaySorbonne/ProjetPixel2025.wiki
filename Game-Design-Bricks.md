@@ -34,28 +34,39 @@ Ex:
 - RunData.current_level : int >> niveau actuel du joueur
 ////- killed_enemies : Dictionary[String, int] >> 
 
+
+```gdscript
+```
+
+```gdscript
+# hello world
+```
+
 ## Tower
 ### Variables
+```gdscript
 - tower.fire_rate : float >> vitesse de tir d'une tour. Une tour tire 1.0/fire_rate projectiles par seconde
 - tower.number_of_projectiles : int >> nombre de projectiles lancés à chaque fois que la tour tire
 - tower.projectile_template : Projectile >> détails du projectile tirés (cf Projectile)
+```
 
 ### Signaux
 ```gdscript
-signal tower_card_added(card: CardData)
-signal tower_fired(projectile : ProjectileBase, enemy : BaseEnemy)
-signal tower_switched_mode
-signal tower_collected_xp(projectile : ProjectileBase, enemy : BaseEnemy)
-signal tower_upgraded(projectile : ProjectileBase, enemy : BaseEnemy)
-signal enemy_hit(projectile : ProjectileBase, enemy : BaseEnemy)
-signal enemy_killed(projectile : ProjectileBase, enemy : BaseEnemy)
-signal projectile_critical_hit(projectile : ProjectileBase, enemy : BaseEnemy)
-signal start_mining
-signal tower_can_switch_mode
+signal tower_card_added(card: CardData) # called when a card is added to the tower
+signal tower_fired(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower shoots projectile at enemy
+signal tower_switched_mode # called when tower switches mode (to mining or to firing)
+signal tower_collected_xp(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower collects an exp orb
+signal tower_upgraded(projectile : ProjectileBase, enemy : BaseEnemy) # called when the tower gains a level (new card slot)
+signal enemy_hit(projectile : ProjectileBase, enemy : BaseEnemy) # called when a projectile shot by this tower hits an enemy
+signal enemy_killed(projectile : ProjectileBase, enemy : BaseEnemy) # called when this tower kills an enemy
+signal projectile_critical_hit(projectile : ProjectileBase, enemy : BaseEnemy) # called when a projectile shot by this tower triggers a critical hit on an enemy
+signal tower_can_switch_mode # called when the tower can switch mode again (after stuck delay)
 ```
 
 ### Fonctions
+```gdscript
 - tower.shoot_bonus() -> void >> tire à nouveau (n'impacte pas le temps avant le prochain tir), scale avec number_of_projectiles
+```
 
 ## Projectile
 - projectile.type
