@@ -44,9 +44,9 @@ var enemy : BaseEnemy # enemy that triggered the card (can be null if card was n
 ## RunData
 ```gdscript
 # Randomness
-RunData.probability_multiplier : float # augmente tous les calculs de probabilités (1.0 par défaut, si 2.0, alors une probabilité de 0.02 devient 0.04, si 0.5 alors une probabilité de 0.02 devient 0.01, si 0.0 alors les probas renvoient toujours faux)
-RunData.better_luck : bool # si true, tous les calculs de probabilité renvoient la valeur maximum. Si false, les calculs se font normalement.
-RunData.roll_probability(probability : float) # bool = fonction de calcul de probabilité. Donner en paramètre la probabilité (entre 0.0 et 1.0) d'un événement, et la fonction renvoie true si l'événement est déclenché, false sinon. Renvoie toujours true si better_luck est true.
+RunData.probability_multiplier : float = 1.0 # augmente tous les calculs de probabilités (1.0 par défaut, si 2.0, alors une probabilité de 0.02 devient 0.04, si 0.5 alors une probabilité de 0.02 devient 0.01, si 0.0 alors les probas renvoient toujours faux)
+RunData.better_luck : bool = false # si true, tous les calculs de probabilité renvoient la valeur maximum. Si false, les calculs se font normalement.
+RunData.roll_probability(probability : float) -> bool = fonction de calcul de probabilité. Donner en paramètre la probabilité (entre 0.0 et 1.0) d'un événement, et la fonction renvoie true si l'événement est déclenché, false sinon. Renvoie toujours true si better_luck est true.
 
 # Combo
 RunData.current_combo : int = 0 # combo actuel du joueur
