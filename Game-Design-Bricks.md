@@ -15,31 +15,45 @@ Ex:
 - var aura = spawn_burning_aura(enemy.position) >> on appelle la fonction spawn_burning_aura (fonction générale qui n'a pas besoin d'être apelée depuis un objet), qui prend une position en argument (qu'on donne comme étant la position de enemy). La fonction renvoie un objet BurningAura, que l'on stocke dans une variable appelée aura. 
 
 # Variables, fonctions, signaux
-## Général
-- spawn_burning_aura(position : Vector3) -> BurningAura >> crée une aura à la position donnée.
-- spawn_shock_aura(position : Vector3) -> EnergyShockAura >> crée une aura à la position donnée.
-
-## RunData
-- RunData.probability_multiplier : float >> augmente tous les calculs de probabilités (1.0 par défaut, si 2.0, alors une probabilité de 0.02 devient 0.04, si 0.5 alors une probabilité de 0.02 devient 0.01, si 0.0 alors les probas renvoient toujours faux)
-- RunData.better_luck : bool >> si true, tous les calculs de probabilité renvoient la valeur maximum. Si false, les calculs se font normalement.
-- RunData.roll_probability(probability : float) >> bool = fonction de calcul de probabilité. Donner en paramètre la probabilité (entre 0.0 et 1.0) d'un événement, et la fonction renvoie true si l'événement est déclenché, false sinon. Renvoie toujours true si better_luck est true.
-
-- RunData.current_combo : int = 0 >> combo actuel du joueur
-- RunData.combo_increment : int = 1 >> le nombre dont va être augmenté current_combo à chaque kill
-- RunData.combo_max_time : float = 2.0 >> le temps max après un kill avant que le compteur ne retombe à 0
-- RunData.max_combo : int = 0 >> combo le plus élevé au cours de la run actuelle
-
-- RunData.current_experience : int >> l'expérience actuelle du joueur. Repart à 0 à chaque fois que le joueur gagne un niveau
-- RunData.level_experience_threshold : int >> expérience nécessaire pour passer au niveau suivant
-- RunData.current_level : int >> niveau actuel du joueur
-////- killed_enemies : Dictionary[String, int] >> 
-
-
+## Fonctions directs des cartes
+### Misc
 ```gdscript
+func get_component(object : Node, component : Resource) -> Node # check if node "object" has a child of class "component" 
 ```
 
+### Spawning objects
 ```gdscript
-# hello world
+# references to spawnable objects
+const AURA_BURNING := preload("res://scenes/spaceship/towers/spawnable_objects/aura_burning.tscn")
+const EXPLOSION_DAMAGE := preload("res://scenes/spaceship/towers/spawnable_objects/explosion_damage.tscn")
+const EXPLOSION_ROOT := preload("res://scenes/spaceship/towers/spawnable_objects/explosion_root.tscn")
+const TOTEM_SHOOT := preload("res://scenes/spaceship/towers/spawnable_objects/totem_shoot.tscn")
+
+func spawn_object(object : Node3D, location : Vector3) -> Node3D # spawns an object at the desired location and returns the created object
+func spawn_object_on_object(object : Node3D, parent_object : Node3D, offset := Vector3.ZERO) -> Node3D # spawns an object, attaches it to the desired parent and returns the created object
+```
+
+# References to dynamic objects
+```gdscript
+var tower : TowerBase # tower the card was added to
+var projectile : ProjectileBase # projectile that trigger the card (can be null if card was not triggered by a projectile)
+var enemy : BaseEnemy # enemy that triggered the card (can be null if card was not triggered by an enemy)
+```
+
+## RunData
+```gdscript
+RunData.probability_multiplier : float # augmente tous les calculs de probabilités (1.0 par défaut, si 2.0, alors une probabilité de 0.02 devient 0.04, si 0.5 alors une probabilité de 0.02 devient 0.01, si 0.0 alors les probas renvoient toujours faux)
+RunData.better_luck : bool # si true, tous les calculs de probabilité renvoient la valeur maximum. Si false, les calculs se font normalement.
+RunData.roll_probability(probability : float) # bool = fonction de calcul de probabilité. Donner en paramètre la probabilité (entre 0.0 et 1.0) d'un événement, et la fonction renvoie true si l'événement est déclenché, false sinon. Renvoie toujours true si better_luck est true.
+
+RunData.current_combo : int = 0 # combo actuel du joueur
+RunData.combo_increment : int = 1 # le nombre dont va être augmenté current_combo à chaque kill
+RunData.combo_max_time : float = 2.0 # le temps max après un kill avant que le compteur ne retombe à 0
+RunData.max_combo : int = 0 # combo le plus élevé au cours de la run actuelle
+
+RunData.current_experience : int # l'expérience actuelle du joueur. Repart à 0 à chaque fois que le joueur gagne un niveau
+RunData.level_experience_threshold : int # expérience nécessaire pour passer au niveau suivant
+RunData.current_level : int # niveau actuel du joueur
 ```
 
 ## Tower
