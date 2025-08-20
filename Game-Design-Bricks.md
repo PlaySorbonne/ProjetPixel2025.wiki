@@ -29,6 +29,7 @@ const EXPLOSION_DAMAGE := preload("res://scenes/spaceship/towers/spawnable_objec
 const EXPLOSION_ROOT := preload("res://scenes/spaceship/towers/spawnable_objects/explosion_root.tscn")
 const TOTEM_SHOOT := preload("res://scenes/spaceship/towers/spawnable_objects/totem_shoot.tscn")
 
+# how to spawn these objects
 func spawn_object(object : Node3D, location : Vector3) -> Node3D # spawns an object at the desired location and returns the created object
 func spawn_object_on_object(object : Node3D, parent_object : Node3D, offset := Vector3.ZERO) -> Node3D # spawns an object, attaches it to the desired parent and returns the created object
 ```
