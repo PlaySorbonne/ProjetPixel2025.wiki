@@ -45,9 +45,16 @@ Ex:
 ## Tower
 ### Variables
 ```gdscript
-- tower.fire_rate : float >> vitesse de tir d'une tour. Une tour tire 1.0/fire_rate projectiles par seconde
-- tower.number_of_projectiles : int >> nombre de projectiles lancés à chaque fois que la tour tire
-- tower.projectile_template : Projectile >> détails du projectile tirés (cf Projectile)
+var projectile_res : PackedScene = PROJECTILE_RES # type of projectile (bullet, laser, bomb, etc)
+var projectile_template : Projectile = Projectile.new() # stats of the projectile
+var number_of_projectiles := 1 # number of projectile shot when tower fires
+var fire_rate := 1.0 # number of shots per second
+var max_number_of_cards := 5 # max number of cards (increased at each level up)
+var switch_mode_duration := 1.5 # duration of the animation when switching mode
+var switch_mode_delay := 5.0 # delay after animation before tower can switch modes again
+var damage_to_xp := 90 # damage done to exp orbs per shot when mining
+var orbs_fire_rate := 1.0 # shots per second when mining orbs
+var fire_range := 10.0: # range of the tower
 ```
 
 ### Signaux
@@ -65,7 +72,15 @@ signal tower_can_switch_mode # called when the tower can switch mode again (afte
 
 ### Fonctions
 ```gdscript
-- tower.shoot_bonus() -> void >> tire à nouveau (n'impacte pas le temps avant le prochain tir), scale avec number_of_projectiles
+func switch_mode() -> void # if able, toggle the tower mode (to mining if firing, to firing if mining)
+func switch_to_mining() -> void # force switch to mining (if in firing mode)
+func switch_to_firing() -> void # force switch to firing (if in mining mode)
+func get_focused_enemies() -> Array[BaseEnemy] # returns all shootable enemies
+func get_spaceship_closest_enemy() -> BaseEnemy # get closest enemy from the spaceship
+func shoot(enemy : BaseEnemy, is_bonus := false) -> void # shoot specified enemy. Doesn't trigger if tower is reloading or in mining mode.
+func try_shoot_enemy() -> void # calls shoot() on the first valid enemy.
+func shoot_bonus(enemy : BaseEnemy = null) -> void # shoot specified enemy or choose and shoot if no enemy is specified. Always triggers.
+func shoot_bonus_with_delay(delay : float) -> void # calls shoot_bonus() after the specified delay.
 ```
 
 ## Projectile
