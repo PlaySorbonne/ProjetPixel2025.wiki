@@ -102,13 +102,41 @@ func shoot_bonus_with_delay(delay : float) -> void # calls shoot_bonus() after t
 ```
 
 ## Projectile
-- projectile.type
-- projectile.damage : int >> quantité de dégâts infligés
-- projectile.speed : float >> vitesse du projectile (1.0 par défaut)
-- projectile.size : float >> taille du projectile (1.0 par défaut)
-- projectile.pierce : bool >> si le projectile s'arrête au premier obstacle/ennemi (pierce = false) ou ne s'arrête jamais (pierce = true)
-- projectile.critical_hit_chance : float >> probabilité que le projectile cause un coup critique (entre 0.0 et 1.0)
-- projectile.critical_hit_intensity : float >> multiplicateur de coup critique
+# Projectile object
+```gdscript
+var position : Vector3 # position of the projectile (relative to its parent, or the world if no parent)
+var rotation : Vector3 # rotation of the projectile (relative to its parent, or the world if no parent)
+var scale : Vector3 # size multiplier of the projectile (relative to its parent, or the world if no parent)
+
+var global_position : Vector3  # world position of the projectile 
+var global_rotation : Vector3  # world rotation of the projectile
+var global_scale : Vector3  # world size multiplier of the projectile
+```
+
+### Projectile subdata
+```gdscript
+var damage_expression : Callable = default_damage_expression # expression used to compute the damage done by the projectile. By default, only returns "damage".
+var speed : float = 1.0 # speed multiplier of the projectile
+var damage : int = 50 # base damage of the projectile
+var size := 1.0 # size multiplier of the projectile
+var pierce := 0 # number of times the projectile can pierce an enemy
+var bounce := 0 # number of times the projectile can bounce on an enemy
+var damage_type := DamageableObject.DamagingTypes.Neutral # type of the projectile
+var critical_hit_chance := 0.01 # chance of a critical hit
+var critical_hit_intensity := 10.0 # critical hit damage multiplier
+```
+
+### Enemy
+```gdscript
+var position : Vector3 # position of the projectile (relative to its parent, or the world if no parent)
+var rotation : Vector3 # rotation of the projectile (relative to its parent, or the world if no parent)
+var scale : Vector3 # size multiplier of the projectile (relative to its parent, or the world if no parent)
+
+var global_position : Vector3  # world position of the projectile 
+var global_rotation : Vector3  # world rotation of the projectile
+var global_scale : Vector3  # world size multiplier of the projectile
+```
+
 
 ## Status effects
 Certaines fonctions sont communes à tous les effets. Des effets particuliers ont ensuite des variables et fonctions uniques.
@@ -147,20 +175,3 @@ Inflige le status Burning aux ennemis qui rentrent dans cette aura.
 Inflige des dégâts réguliers de type Energy aux ennemis à l'intérieur.
 - tick_time : float
 - tick_damage : int
-
-# Signals
-### Tower
-Signaux liés à la tour à laquelle on ajoute la carte
-- tower_fired >> appelé quand la tour tir un projectile
-- tower_switched_mode >> appelé quand la tour change de mode
-
-### Projectile
-Signaux liés aux projectiles tirés par la tour
-- projectile_hit >> appelé quand le projectile touche un ennemi ou un obstacle
-- projectile_destroyed >> appelé au moment où le projectile disparaît (ayant touché un ennemi, un obstacle, ou arrivant à la fin de sa distance/temps limite)
-
-### Enemy
-Signaux liés aux ennemis touchés par un projectile de la tour
-- enemy_hit
-- enemy_killed
-- enemy_attacked
