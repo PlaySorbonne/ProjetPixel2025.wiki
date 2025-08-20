@@ -14,31 +14,47 @@ Ex:
 - tower.shoot_bonus() >> on appelle la fonction shoot_bonus() de l'objet tower, qui n'a pas d'argument (et ne renvoie rien).
 - var aura = spawn_burning_aura(enemy.position) >> on appelle la fonction spawn_burning_aura (fonction générale qui n'a pas besoin d'être apelée depuis un objet), qui prend une position en argument (qu'on donne comme étant la position de enemy). La fonction renvoie un objet BurningAura, que l'on stocke dans une variable appelée aura. 
 
-# Variables and Methods
+# Variables, fonctions, signaux
 ## Général
 - spawn_burning_aura(position : Vector3) -> BurningAura >> crée une aura à la position donnée.
 - spawn_shock_aura(position : Vector3) -> EnergyShockAura >> crée une aura à la position donnée.
 
 ## RunData
-### Probabilités
 - RunData.probability_multiplier : float >> augmente tous les calculs de probabilités (1.0 par défaut, si 2.0, alors une probabilité de 0.02 devient 0.04, si 0.5 alors une probabilité de 0.02 devient 0.01, si 0.0 alors les probas renvoient toujours faux)
-- RunData.better_luck : bool >> si true, tous les calculs de probabilité renvoient la valeur maximum
-- RunData.roll_probability(probability : float) >> bool = fonction de calcul de probabilité. Donner en paamètre la probabilité (entre 0.0 et 1.0) d'un événement, et la fonction renvoie true si l'événement est déclenché, false sinon
+- RunData.better_luck : bool >> si true, tous les calculs de probabilité renvoient la valeur maximum. Si false, les calculs se font normalement.
+- RunData.roll_probability(probability : float) >> bool = fonction de calcul de probabilité. Donner en paramètre la probabilité (entre 0.0 et 1.0) d'un événement, et la fonction renvoie true si l'événement est déclenché, false sinon. Renvoie toujours true si better_luck est true.
 
-### Combo
-- RunData.current_combo : int >> combo actuel du joueur
-- RunData.max_combo : int >> combo le plus élevé au cours de la run actuelle
+- RunData.current_combo : int = 0 >> combo actuel du joueur
+- RunData.combo_increment : int = 1 >> le nombre dont va être augmenté current_combo à chaque kill
+- RunData.combo_max_time : float = 2.0 >> le temps max après un kill avant que le compteur ne retombe à 0
+- RunData.max_combo : int = 0 >> combo le plus élevé au cours de la run actuelle
 
-### Expérience
 - RunData.current_experience : int >> l'expérience actuelle du joueur. Repart à 0 à chaque fois que le joueur gagne un niveau
 - RunData.level_experience_threshold : int >> expérience nécessaire pour passer au niveau suivant
 - RunData.current_level : int >> niveau actuel du joueur
 ////- killed_enemies : Dictionary[String, int] >> 
 
 ## Tower
+### Variables
 - tower.fire_rate : float >> vitesse de tir d'une tour. Une tour tire 1.0/fire_rate projectiles par seconde
 - tower.number_of_projectiles : int >> nombre de projectiles lancés à chaque fois que la tour tire
 - tower.projectile_template : Projectile >> détails du projectile tirés (cf Projectile)
+
+### Signaux
+```gdscript
+signal tower_card_added(card: CardData)
+signal tower_fired(projectile : ProjectileBase, enemy : BaseEnemy)
+signal tower_switched_mode
+signal tower_collected_xp(projectile : ProjectileBase, enemy : BaseEnemy)
+signal tower_upgraded(projectile : ProjectileBase, enemy : BaseEnemy)
+signal enemy_hit(projectile : ProjectileBase, enemy : BaseEnemy)
+signal enemy_killed(projectile : ProjectileBase, enemy : BaseEnemy)
+signal projectile_critical_hit(projectile : ProjectileBase, enemy : BaseEnemy)
+signal start_mining
+signal tower_can_switch_mode
+```
+
+### Fonctions
 - tower.shoot_bonus() -> void >> tire à nouveau (n'impacte pas le temps avant le prochain tir), scale avec number_of_projectiles
 
 ## Projectile
